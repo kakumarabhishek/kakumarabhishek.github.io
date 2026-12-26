@@ -1,0 +1,394 @@
+:root {
+    /* Light Theme (Default) */
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --link-color: #1772d0;
+    --link-hover-color: #f09228;
+    --heading-color: #333333;
+    --subheading-color: #333333;
+    --name-color: #333333;
+    --border-color: #ccc;
+    --bibtex-bg: #f5f5f5;
+    --bibtex-text: #333333;
+    /* Default bibtex text */
+    --highlight-bg: #ffffd0;
+    --news-border: #eee;
+    /* --icon-filter variable removed */
+}
+
+[data-theme="dark"] {
+    --bg-color: #222222;
+    --text-color: #dddddd;
+    --link-color: #58a6ff;
+    --link-hover-color: #ffa759;
+    --heading-color: #eeeeee;
+    --subheading-color: #eeeeee;
+    --name-color: #eeeeee;
+    --border-color: #555555;
+    --bibtex-bg: #333333;
+    --bibtex-text: #dddddd;
+    /* Dark mode bibtex text */
+    --highlight-bg: #444400;
+    --news-border: #444444;
+    /* --icon-filter variable removed */
+}
+
+
+/* --- Original Rules (Mostly Unchanged) --- */
+
+a {
+    color: var(--link-color);
+    /* Use variable */
+    text-decoration: none;
+}
+
+a:focus,
+a:hover {
+    color: var(--link-hover-color);
+    /* Use variable */
+    text-decoration: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* Apply variable */
+    color: var(--text-color);
+    /* Apply variable */
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+
+/* Keep original combined rule for font, but color is handled by body */
+
+td,
+th,
+tr,
+p,
+a {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+strong {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    /* Ensure boldness */
+}
+
+heading {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 24px;
+    color: var(--heading-color);
+    /* Use variable */
+}
+
+subheading {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 20px;
+    color: var(--subheading-color);
+    /* Use variable */
+}
+
+papertitle {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+name {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 32px;
+    color: var(--name-color);
+    /* Use variable */
+}
+
+.page-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Preserve Quirks-mode table-cell paragraph edge margin collapse in Standards mode */
+td > p:first-child {
+    margin-top: 0;
+}
+
+td > p:last-child {
+    margin-bottom: 0;
+}
+
+.profile-photo,
+.pub-row > td:first-child img,
+.service-row > td:first-child img {
+    display: block;
+    margin: 0 auto;
+}
+
+.pub-category,
+.service-category {
+    font-size: 18px;
+}
+
+.one {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.two {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    opacity: 0;
+    transition: opacity .2s ease-in-out;
+    -moz-transition: opacity .2s ease-in-out;
+    -webkit-transition: opacity .2s ease-in-out;
+    left: 0;
+    top: 0;
+}
+
+.pub-row:hover .two {
+    opacity: 1;
+}
+
+.fade {
+    transition: opacity .2s ease-in-out;
+    -moz-transition: opacity .2s ease-in-out;
+    -webkit-transition: opacity .2s ease-in-out;
+}
+
+span.highlight {
+    background-color: var(--highlight-bg);
+    /* Use variable */
+}
+
+.bibtex {
+    position: relative;
+    display: none;
+    background-color: var(--bibtex-bg);
+    color: var(--bibtex-text);
+    padding: 1em;
+    border-radius: 4px;
+    margin-top: 0.5em;
+}
+
+.bibtex-code {
+    margin: 0;
+    padding-right: 4.5em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: inherit;
+}
+
+.copy-bibtex-btn {
+    position: absolute;
+    top: 0.6em;
+    right: 0.6em;
+    padding: 0.25em 0.6em;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.copy-bibtex-btn:hover {
+    border-color: var(--link-color);
+    color: var(--link-color);
+}
+
+.abstract {
+    display: none;
+    margin-top: 0.5em;
+    padding-left: 1em;
+    border-left: 3px solid var(--border-color);
+    /* Use variable */
+}
+
+
+/* News Section Styles */
+
+.news-section {
+    max-height: 12em;
+    /* Reverted max-height */
+    overflow-y: auto;
+    /* border: 1px solid var(--news-border); */
+    /* Keep border commented */
+    padding: 0.5em 1em;
+    margin-top: 1em;
+    margin-bottom: 0em;
+    /* Reverted margin */
+    /* background-color: var(--bg-color); */
+    /* Inherits from body */
+}
+
+.news-item {
+    margin-bottom: 0.5em;
+    padding-bottom: 0.5em;
+    /* border-bottom: 1px dashed var(--news-border); */
+    /* Keep border commented */
+}
+
+.news-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.news-item strong {
+    margin-bottom: 0.25em;
+    font-weight: 700;
+    /* color: var(--text-color); */
+    /* Inherits from body/p */
+}
+
+
+/* Award / media red highlight links */
+
+font[color="red"] a {
+    color: #ff0000;
+}
+
+/* --- Dark Theme Overrides (Specific Selectors) --- */
+
+[data-theme="dark"] font[color="red"] strong,
+[data-theme="dark"] font[color="red"] a {
+    color: #ff8a8a;
+}
+
+
+/* Dark Mode Toggle Button Styles */
+
+.dark-mode-toggle {
+    position: fixed;
+    /* Use fixed to position relative to viewport */
+    top: 1em;
+    right: 1em;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 1000;
+    /* Ensure it's above other content */
+}
+
+.dark-mode-toggle img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Mobile Responsive Layout */
+
+@media (max-width: 640px) {
+    .bio-row,
+    .pub-row,
+    .service-row {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bio-row {
+        flex-direction: column-reverse;
+    }
+
+    .bio-row > td,
+    .pub-row > td,
+    .service-row > td {
+        display: block;
+        width: 100% !important;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+    }
+
+    .bio-photo {
+        text-align: center;
+        padding-bottom: 0;
+    }
+
+    .profile-photo {
+        width: 200px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .pub-row > td:first-child,
+    .service-row > td:first-child {
+        padding-bottom: 8px;
+    }
+
+    .pub-row > td:last-child,
+    .service-row > td:last-child {
+        padding-top: 8px;
+    }
+
+    /* Mobile category pill badge (distinct from section <subheading>) */
+    .pub-row > td:first-child:has(.pub-category),
+    .service-row > td:first-child:has(.service-category) {
+        text-align: left;
+        padding-bottom: 0;
+    }
+
+    .pub-category {
+        display: inline-block;
+        margin: 0;
+        padding: 3px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background-color: var(--bibtex-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+    }
+
+    .category-sep br {
+        display: none;
+    }
+
+    .category-sep::after {
+        content: " ";
+    }
+
+    .service-category {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    papertitle {
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    .one {
+        width: 200px;
+        height: auto;
+    }
+
+    .two {
+        width: 100%;
+        height: auto;
+    }
+
+    .pub-row > td:first-child img {
+        width: 200px;
+        height: auto;
+    }
+
+    .bibtex {
+        font-size: 12px;
+    }
+
+    blockquote {
+        margin: 1em 16px;
+    }
+}
